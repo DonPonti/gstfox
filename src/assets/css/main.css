@@ -936,9 +936,16 @@ li {
 .pv-logo {
   display: block;
   max-height: 48px;
-  max-width: 160px;
+  max-width: 180px;
+  width: auto;
+  height: auto;
   object-fit: contain;
   margin-bottom: 8px;
+}
+
+.pv-logo.is-sample,
+.pv-sig-img.is-sample {
+  opacity: 0.85;
 }
 
 .pv-biz-name {
@@ -1352,5 +1359,8 @@ li {
     padding: 0 !important;
     margin: 0 !important;
     min-height: 0 !important;
+  }
+  .invoice-sheet .is-sample {
+    display: none !important;
   }
 }

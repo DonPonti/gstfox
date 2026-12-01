@@ -621,21 +621,42 @@ function getTotalsInput() {
   };
 }
 
+const SAMPLE_LOGO_SRC = '/assets/img/sample-business-logo.svg';
+const SAMPLE_SIGNATURE_SRC = '/assets/img/sample-signature.svg';
+
 function updatePreview() {
   const pvLogo = document.getElementById('pvLogo');
   if (logo && logo.dataUrl) {
     pvLogo.src = logo.dataUrl;
+    pvLogo.alt = 'Business logo';
+    pvLogo.classList.remove('is-sample');
+    pvLogo.removeAttribute('width');
+    pvLogo.removeAttribute('height');
     pvLogo.hidden = false;
   } else {
-    pvLogo.hidden = true;
+    pvLogo.src = SAMPLE_LOGO_SRC;
+    pvLogo.alt = 'Sample business logo';
+    pvLogo.classList.add('is-sample');
+    pvLogo.setAttribute('width', '180');
+    pvLogo.setAttribute('height', '48');
+    pvLogo.hidden = false;
   }
 
   const pvSigImg = document.getElementById('pvSigImg');
   if (signatureImg && signatureImg.dataUrl) {
     pvSigImg.src = signatureImg.dataUrl;
+    pvSigImg.alt = 'Authorised signature';
+    pvSigImg.classList.remove('is-sample');
+    pvSigImg.removeAttribute('width');
+    pvSigImg.removeAttribute('height');
     pvSigImg.hidden = false;
   } else {
-    pvSigImg.hidden = true;
+    pvSigImg.src = SAMPLE_SIGNATURE_SRC;
+    pvSigImg.alt = 'Sample authorised signature';
+    pvSigImg.classList.add('is-sample');
+    pvSigImg.setAttribute('width', '160');
+    pvSigImg.setAttribute('height', '44');
+    pvSigImg.hidden = false;
   }
 
   const bizName = els.bizName.value.trim() || 'Your Business Name';

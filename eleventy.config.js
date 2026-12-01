@@ -25,6 +25,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/assets/img/icon-192.png': 'icon-192.png' });
   eleventyConfig.addPassthroughCopy({ 'src/assets/img/icon-512.png': 'icon-512.png' });
   eleventyConfig.addPassthroughCopy({ 'src/assets/img/og-gstfox.png': 'og-gstfox.png' });
+  eleventyConfig.addPassthroughCopy({ 'src/assets/img/sample-business-logo.svg': 'assets/img/sample-business-logo.svg' });
+  eleventyConfig.addPassthroughCopy({ 'src/assets/img/sample-signature.svg': 'assets/img/sample-signature.svg' });
 
   // Watch CSS and JS changes during dev
   eleventyConfig.addWatchTarget('src/assets/css/');

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" width="180" height="48" role="img" aria-label="Sample business logo placeholder">
+  <rect x="1" y="1" width="178" height="46" fill="#ffffff" stroke="#b1b4b6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="8" y="8" width="32" height="32" fill="#0b3a6e"/>
+  <rect x="14" y="17" width="20" height="17" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+  <path d="M12 17 L24 11 L36 17" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="miter"/>
+  <rect x="21" y="24" width="6" height="10" fill="#ffffff"/>
+  <text x="50" y="22" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#0b0c0c">Sample Business</text>
+  <text x="50" y="36" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#505a5f">Logo / photo preview</text>
+</svg>
