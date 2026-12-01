@@ -3,7 +3,7 @@ layout: layouts/article.njk
 schemaType: Article
 permalink: /guides/gst-invoice-number-rules/
 order: 5
-title: "GST invoice number rules and format (Rule 46) | GstFox"
+title: "GST invoice number format & 16-char rules | GstFox"
 description: "Rules for GST invoice numbering in India: 16-character limit, allowed characters, financial year resets, multiple series, and cancelled bills."
 h1: "GST invoice number rules and format"
 lede: "How to format consecutive invoice serial numbers under Rule 46(b), handle cancelled invoices, and reset safely each April."

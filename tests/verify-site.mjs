@@ -34,17 +34,23 @@ for (const file of htmlFiles) {
   const titleMatch = html.match(/<title>([^<]*)<\/title>/i);
   if (!titleMatch) {
     issues.push(`${rel}: missing <title>`);
-  } else if (titleMatch[1].length > 60) {
-    issues.push(`${rel}: <title> too long (${titleMatch[1].length} chars): "${titleMatch[1]}"`);
-  }
-
-  // 3. Check meta description <= 155
-  const descMatch = html.match(/<meta\s+name=["']?description["']?\s+content=["']([^"']*)["']/i)
-    || html.match(/<meta\s+content=["']([^"']*)["']\s+name=["']?description["']?/i);
-  if (!descMatch) {
-    issues.push(`${rel}: missing meta description`);
-  } else if (descMatch[1].length > 155) {
-    issues.push(`${rel}: meta description too long (${descMatch[1].length} chars)`);
+  } else {
+    const decodedTitle = titleMatch[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+    if (decodedTitle.length > 60) {
+      issues.push(`${rel}: <title> too long (${decodedTitle.length} chars): "${decodedTitle}"`);
+    }
+    // 3. Check meta description <= 155
+    const descMatch = html.match(/<meta\s+name=["']?description["']?\s+content=["']([^"']*)["']/i)
+      || html.match(/<meta\s+content=["']([^"']*)["']\s+name=["']?description["']?/i);
+    if (!descMatch) {
+      issues.push(`${rel}: missing meta description`);
+    } else {
+      const decodedDesc = descMatch[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+      if (decodedDesc.length > 155) {
+        issues.push(`${rel}: meta description too long (${decodedDesc.length} chars)`);
+      }
+      console.log(`SEO ${rel.padEnd(55)} T(${String(decodedTitle.length).padStart(2)}): ${decodedTitle} | D(${decodedDesc.length})`);
+    }
   }
 
   // 4. Check single theme-color

@@ -3,7 +3,7 @@ layout: layouts/tool.njk
 schemaType: SoftwareApplication
 permalink: /proforma-invoice-generator/
 order: 4
-title: "Proforma invoice generator (with GST breakup) | GstFox"
+title: "Proforma invoice generator with GST — Free PDF | GstFox"
 description: "Create a free Proforma Invoice PDF with estimated CGST, SGST or IGST. Ideal for client approvals, purchase orders, and advance payments."
 h1: "Proforma invoice generator"
 lede: "Prepare a clear advance quote or Proforma Invoice showing expected GST before confirming an order or issuing a final Tax Invoice."

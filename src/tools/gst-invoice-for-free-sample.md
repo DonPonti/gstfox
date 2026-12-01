@@ -3,7 +3,7 @@ layout: layouts/tool.njk
 schemaType: SoftwareApplication
 permalink: /gst-invoice-for-free-sample/
 order: 1
-title: "GST invoice for free sample & delivery challan | GstFox"
+title: "GST invoice for free sample & challan (free PDF) | GstFox"
 description: "Create a free sample invoice or delivery challan under GST. Covers Section 17(5)(h) ITC reversal, Schedule I rules, and zero-value format."
 h1: "GST invoice for free sample"
 lede: "Generate a clean free sample document or delivery challan in your browser, with clear declarations for promotional stock."

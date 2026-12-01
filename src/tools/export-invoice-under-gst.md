@@ -3,7 +3,7 @@ layout: layouts/tool.njk
 schemaType: SoftwareApplication
 permalink: /export-invoice-under-gst/
 order: 2
-title: "Export invoice under GST (LUT & zero-rated) | GstFox"
+title: "Export invoice under GST (LUT zero-rated PDF) | GstFox"
 description: "Generate a GST export invoice for zero-rated supplies under LUT without IGST. Includes LUT reference field, HSN/SAC codes, and A4 PDF."
 h1: "Export invoice under GST"
 lede: "Create an export invoice for goods or services supplied outside India under a Letter of Undertaking (LUT) without charging IGST."

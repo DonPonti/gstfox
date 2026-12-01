@@ -4,8 +4,8 @@ schemaType: SoftwareApplication
 toolType: calculator
 permalink: /gst-calculator/
 order: 8
-title: "GST calculator India — Add or remove GST | GstFox"
-description: "Free Indian GST calculator. Add GST to a base price or remove GST from an inclusive MRP, with instant CGST, SGST, and IGST split."
+title: "GST calculator India — Add or remove GST online | GstFox"
+description: "Free online GST calculator for India. Add GST to base price or remove GST from inclusive MRP with instant CGST, SGST, and IGST split."
 h1: "GST calculator"
 lede: "Calculate GST-exclusive or GST-inclusive amounts and see the exact CGST, SGST, or IGST breakdown in your browser."
 date: 2026-08-20

@@ -3,7 +3,7 @@ layout: layouts/tool.njk
 schemaType: SoftwareApplication
 permalink: /gst-invoice-format-for-freelancers/
 order: 7
-title: "GST invoice format for freelancers (SAC codes) | GstFox"
+title: "GST invoice format for freelancers (SAC & PDF) | GstFox"
 description: "Create a GST invoice for freelance services with SAC codes (998314, 998391), 18% GST, bank/UPI QR details, and A4 PDF export."
 h1: "GST invoice format for freelancers"
 lede: "Bill Indian or corporate clients with SAC codes, automatic CGST/SGST or IGST calculation, TDS-ready taxable totals, and optional UPI QR payment."

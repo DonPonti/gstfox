@@ -3,7 +3,7 @@ layout: layouts/tool.njk
 schemaType: SoftwareApplication
 permalink: /debit-note-under-gst/
 order: 6
-title: "GST debit note generator (Section 34 format) | GstFox"
+title: "GST debit note generator — Section 34 PDF format | GstFox"
 description: "Create a GST Debit Note PDF referencing an original Tax Invoice to record price increases, quantity adjustments, or tax undercharges."
 h1: "Debit note under GST"
 lede: "Issue a GST Debit Note when the taxable value or GST charged in an earlier Tax Invoice needs to be increased."

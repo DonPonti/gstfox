@@ -3,7 +3,7 @@ layout: layouts/tool.njk
 schemaType: SoftwareApplication
 permalink: /credit-note-under-gst/
 order: 5
-title: "GST credit note generator (Section 34 format) | GstFox"
+title: "GST credit note generator — Section 34 PDF format | GstFox"
 description: "Create a GST Credit Note PDF linked to an original tax invoice. Adjusts CGST, SGST or IGST for sales returns, discounts, or overbilling."
 h1: "Credit note under GST"
 lede: "Issue a GST Credit Note referencing an original Tax Invoice when goods are returned or taxable value is reduced."

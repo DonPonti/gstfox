@@ -3,7 +3,7 @@ layout: layouts/article.njk
 schemaType: Article
 permalink: /guides/cgst-sgst-vs-igst/
 order: 3
-title: "CGST/SGST vs IGST: when which applies | GstFox"
+title: "CGST SGST vs IGST: when each GST applies | GstFox"
 description: "Learn when to charge CGST+SGST versus IGST under Indian GST, how Place of Supply works, and how to handle bill-to ship-to orders."
 h1: "CGST/SGST vs IGST: when which applies"
 lede: "A practical guide to deciding between intra-state tax (CGST + SGST) and inter-state tax (IGST) on your invoices."

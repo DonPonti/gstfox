@@ -3,7 +3,7 @@ layout: layouts/article.njk
 schemaType: Article
 permalink: /guides/gstin-format-explained/
 order: 2
-title: "GSTIN format explained: 15-digit structure | GstFox"
+title: "15-digit GSTIN format & checksum explained | GstFox"
 description: "Understand what each of the 15 characters in an Indian GSTIN means, how the Mod-36 checksum digit works, and how to spot fake GST numbers."
 h1: "GSTIN format explained"
 lede: "A breakdown of all 15 characters in a Goods and Services Tax Identification Number (GSTIN) and how GstFox verifies checksums."

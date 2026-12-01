@@ -3,7 +3,7 @@ layout: layouts/tool.njk
 schemaType: SoftwareApplication
 permalink: /bill-of-supply-format/
 order: 3
-title: "Bill of supply format under GST (free PDF) | GstFox"
+title: "Bill of supply format under GST — Free PDF maker | GstFox"
 description: "Create a GST Bill of Supply online for composition scheme dealers and exempt goods or services. Zero tax lines, Rule 49 compliant PDF."
 h1: "Bill of supply format"
 lede: "Generate a GST Bill of Supply when selling exempt goods or services, or when billing under the GST Composition Scheme."

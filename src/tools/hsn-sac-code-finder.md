@@ -4,8 +4,8 @@ schemaType: SoftwareApplication
 toolType: hsn-finder
 permalink: /hsn-sac-code-finder/
 order: 9
-title: "HSN and SAC code finder (top 200+ codes) | GstFox"
-description: "Search 200+ common Indian HSN codes for goods and SAC codes for services offline in your browser, with indicative GST slabs."
+title: "HSN & SAC code finder with GST rates (200+ codes) | GstFox"
+description: "Search 200+ common Indian HSN codes for goods and SAC codes for services online. Check indicative GST slabs and insert codes into your invoice."
 h1: "HSN and SAC code finder"
 lede: "Search 200+ frequently used HSN codes (goods) and SAC codes (services), copy codes, or insert them directly into a GST invoice."
 date: 2026-08-20
