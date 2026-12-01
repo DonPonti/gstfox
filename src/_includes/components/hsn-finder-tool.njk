@@ -1,0 +1,57 @@
+<section id="hsn-finder-app" class="hsn-app" aria-label="HSN and SAC code finder">
+  <p class="tool-privacy-line"><strong>No sign-up. Free. Searches 200+ common HSN and SAC codes locally in your browser.</strong></p>
+
+  <noscript>
+    <div class="gov-warning-text">
+      <span class="gov-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="gov-warning-text__text">JavaScript is needed to use this tool.</strong>
+    </div>
+  </noscript>
+
+  <div class="hsn-controls">
+    <div class="gov-form-group">
+      <label class="gov-label" for="hsnSearch">Search by code or keyword</label>
+      <div class="gov-hint" id="hsnSearch-hint">Examples: 8471, 998314, cotton, laptop, software, transport, cement.</div>
+      <div class="hsn-search-row">
+        <input class="gov-input" id="hsnSearch" type="search" aria-describedby="hsnSearch-hint" placeholder="Type code or item description">
+        <button type="button" id="hsnClear" class="gov-button gov-button--secondary">Clear</button>
+      </div>
+    </div>
+
+    <fieldset class="gov-fieldset">
+      <legend class="gov-fieldset__legend">Filter by code type</legend>
+      <div class="gov-radios gov-radios--inline">
+        <div class="gov-radios__item">
+          <input class="gov-radios__input" id="typeAll" name="codeType" type="radio" value="ALL" checked>
+          <label class="gov-radios__label" for="typeAll">All codes</label>
+        </div>
+        <div class="gov-radios__item">
+          <input class="gov-radios__input" id="typeHsn" name="codeType" type="radio" value="HSN">
+          <label class="gov-radios__label" for="typeHsn">HSN (Goods)</label>
+        </div>
+        <div class="gov-radios__item">
+          <input class="gov-radios__input" id="typeSac" name="codeType" type="radio" value="SAC">
+          <label class="gov-radios__label" for="typeSac">SAC (Services)</label>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+
+  <p id="hsnResultCount" class="hsn-count" role="status" aria-live="polite">Loading HSN and SAC codes...</p>
+  <p id="hsnCopyStatus" class="gov-inset-text" role="status" aria-live="polite" hidden></p>
+
+  <div class="table-scroll">
+    <table class="gov-table hsn-table">
+      <thead>
+        <tr>
+          <th scope="col">Code</th>
+          <th scope="col">Type</th>
+          <th scope="col">Description</th>
+          <th scope="col">Indicative GST rate</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody id="hsnTableBody"></tbody>
+    </table>
+  </div>
+</section>

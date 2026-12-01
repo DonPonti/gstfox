@@ -1,0 +1,27 @@
+<header class="site-header">
+  <div class="container site-header__inner">
+    <div class="site-header__brand-row">
+      <a href="/" class="site-header__brand">{{ site.name }}</a>
+      <button
+        type="button"
+        id="nav-toggle"
+        class="site-header__toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >Menu</button>
+    </div>
+    <nav id="site-nav" class="site-header__nav" aria-label="Primary navigation">
+      <ul class="site-header__list">
+        {% for item in site.nav %}
+        <li>
+          <a
+            href="{{ item.url }}"
+            class="site-header__link{% if page.url == item.url %} is-active{% endif %}"
+            {% if page.url == item.url %}aria-current="page"{% endif %}
+          >{{ item.label }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

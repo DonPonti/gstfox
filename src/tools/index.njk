@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+title: "GST invoice and tax tools | GstFox"
+description: "Browse all free browser-based GST tools: tax invoice, bill of supply, export invoice, credit note, debit note, GST calculator, and HSN finder."
+h1: "GST invoice and tax tools"
+updated: 2026-12-01
+breadcrumbs:
+  - { label: "Home", url: "/" }
+  - { label: "All tools", url: "/tools/" }
+---
+{% include "components/breadcrumbs.njk" %}
+
+<div class="prose-wrap">
+  <h1>{{ h1 }}</h1>
+  <p class="page-lede">Every GstFox tool runs directly in your browser without accounts, uploads, or fees.</p>
+
+  <ul class="plain-link-list">
+    <li>
+      <strong><a href="/">Standard GST tax invoice generator</a></strong><br>
+      Create regular B2B and B2C tax invoices with auto CGST/SGST or IGST, GSTIN checksum checks, and A4 PDF export.
+    </li>
+    {% for tool in collections.tools %}
+    <li>
+      <strong><a href="{{ tool.url }}">{{ tool.data.h1 or tool.data.title }}</a></strong><br>
+      {{ tool.data.lede or tool.data.description }}
+    </li>
+    {% endfor %}
+  </ul>
+
+  <p class="page-disclaimer">Last updated: {{ (updated or site.lastUpdated) | displayDate }}. {{ site.taxDisclaimer }}</p>
+</div>

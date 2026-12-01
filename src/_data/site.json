@@ -1,0 +1,44 @@
+{
+  "name": "GstFox",
+  "url": "https://gstfox.in",
+  "description": "Free online GST invoice generator, GST calculator, and HSN/SAC code finder for Indian small businesses, freelancers, and shop owners.",
+  "themeColor": "#0b3a6e",
+  "lastUpdated": "2026-12-01",
+  "lastUpdatedDisplay": "1 December 2026",
+  "contactEmail": "hello@gstfox.in",
+  "googleSiteVerification": "ocGWgLZx2iIljkzvRGkfRjXCLpKPRyyLDFLMY6MLG2I",
+  "disclaimer": "GstFox is an independent tool and is not affiliated with the GST Council, CBIC, or any government body.",
+  "taxDisclaimer": "Not tax advice.",
+  "nav": [
+    { "label": "Invoice generator", "url": "/" },
+    { "label": "All tools", "url": "/tools/" },
+    { "label": "GST calculator", "url": "/gst-calculator/" },
+    { "label": "HSN/SAC finder", "url": "/hsn-sac-code-finder/" },
+    { "label": "Guides", "url": "/guides/" }
+  ],
+  "footerTools": [
+    { "label": "Free GST invoice generator", "url": "/" },
+    { "label": "GST invoice for free sample", "url": "/gst-invoice-for-free-sample/" },
+    { "label": "Export invoice under GST", "url": "/export-invoice-under-gst/" },
+    { "label": "Bill of supply format", "url": "/bill-of-supply-format/" },
+    { "label": "Proforma invoice generator", "url": "/proforma-invoice-generator/" },
+    { "label": "Credit note under GST", "url": "/credit-note-under-gst/" },
+    { "label": "Debit note under GST", "url": "/debit-note-under-gst/" },
+    { "label": "Freelancer GST invoice", "url": "/gst-invoice-format-for-freelancers/" }
+  ],
+  "footerGuides": [
+    { "label": "GST calculator", "url": "/gst-calculator/" },
+    { "label": "HSN/SAC code finder", "url": "/hsn-sac-code-finder/" },
+    { "label": "Mandatory fields (Rule 46)", "url": "/guides/mandatory-fields-gst-invoice-rule-46/" },
+    { "label": "GSTIN format explained", "url": "/guides/gstin-format-explained/" },
+    { "label": "CGST/SGST vs IGST", "url": "/guides/cgst-sgst-vs-igst/" },
+    { "label": "Tax invoice vs bill of supply", "url": "/guides/tax-invoice-vs-bill-of-supply-vs-proforma/" },
+    { "label": "GST invoice number rules", "url": "/guides/gst-invoice-number-rules/" }
+  ],
+  "footerAbout": [
+    { "label": "About GstFox", "url": "/about/" },
+    { "label": "Contact", "url": "/contact/" },
+    { "label": "Privacy policy", "url": "/privacy-policy/" },
+    { "label": "Terms of use", "url": "/terms/" }
+  ]
+}

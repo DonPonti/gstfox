@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  {% include "components/seo-head.njk" %}
+</head>
+<body>
+  <a href="#main-content" class="gov-skip-link">Skip to main content</a>
+
+  {% include "components/header.njk" %}
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    <div class="container">
+      {% block content %}
+        {{ content | safe }}
+      {% endblock %}
+    </div>
+  </main>
+
+  {% include "components/footer.njk" %}
+
+  <script src="/assets/js/nav.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

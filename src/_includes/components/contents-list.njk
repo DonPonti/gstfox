@@ -1,0 +1,12 @@
+{% if toc and toc.length > 0 %}
+<nav class="gov-contents-list" aria-label="On this page">
+  <h2 class="gov-contents-list__title">On this page</h2>
+  <ol class="gov-contents-list__list">
+    {% for item in toc %}
+    <li class="gov-contents-list__item">
+      <a href="#{{ item.id }}" class="gov-contents-list__link">{{ item.label }}</a>
+    </li>
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}

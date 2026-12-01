@@ -1,0 +1,43 @@
+{% extends "layouts/base.njk" %}
+
+{% block content %}
+  {% include "components/breadcrumbs.njk" %}
+
+  <div class="page-head">
+    <h1>{{ h1 or title }}</h1>
+    {% if lede %}
+    <p class="page-lede">{{ lede }}</p>
+    {% endif %}
+  </div>
+
+  {% if toolType == "calculator" %}
+    {% include "components/gst-calculator-tool.njk" %}
+  {% elseif toolType == "hsn-finder" %}
+    {% include "components/hsn-finder-tool.njk" %}
+  {% else %}
+    {% include "components/invoice-tool.njk" %}
+  {% endif %}
+
+  <div class="prose-wrap">
+    {% include "components/contents-list.njk" %}
+
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+
+    {% include "components/faq.njk" %}
+    {% include "components/related-tools.njk" %}
+
+    <p class="page-disclaimer">Last updated: {{ (updated or site.lastUpdated) | displayDate }}. {{ site.taxDisclaimer }}</p>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {% if toolType == "calculator" %}
+    <script type="module" src="/assets/js/gst-calculator.js"></script>
+  {% elseif toolType == "hsn-finder" %}
+    <script type="module" src="/assets/js/hsn-finder.js"></script>
+  {% else %}
+    <script type="module" src="/assets/js/invoice-tool.js"></script>
+  {% endif %}
+{% endblock %}

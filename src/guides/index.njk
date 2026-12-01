@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+title: "GST invoicing guides | GstFox"
+description: "Plain-English guides to Indian GST invoicing: Rule 46 mandatory fields, GSTIN structure, CGST/SGST vs IGST, and invoice numbering."
+h1: "GST invoicing guides"
+updated: 2026-12-01
+breadcrumbs:
+  - { label: "Home", url: "/" }
+  - { label: "Guides", url: "/guides/" }
+---
+{% include "components/breadcrumbs.njk" %}
+
+<div class="prose-wrap">
+  <h1>{{ h1 }}</h1>
+  <p class="page-lede">Practical reference guides on Indian GST billing rules for small businesses, shop owners, and freelancers.</p>
+
+  <ul class="plain-link-list">
+    {% for guide in collections.guides %}
+    <li>
+      <strong><a href="{{ guide.url }}">{{ guide.data.h1 or guide.data.title }}</a></strong><br>
+      {{ guide.data.lede or guide.data.description }}
+    </li>
+    {% endfor %}
+  </ul>
+
+  <p class="page-disclaimer">Last updated: {{ (updated or site.lastUpdated) | displayDate }}. {{ site.taxDisclaimer }}</p>
+</div>

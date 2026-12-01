@@ -1,0 +1,8 @@
+{% if warningText %}
+<div class="gov-warning-text">
+  <span class="gov-warning-text__icon" aria-hidden="true">!</span>
+  <strong class="gov-warning-text__text">
+    <span class="gov-visually-hidden">Warning: </span>{{ warningText }}
+  </strong>
+</div>
+{% endif %}

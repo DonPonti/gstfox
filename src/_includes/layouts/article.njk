@@ -1,0 +1,26 @@
+{% extends "layouts/base.njk" %}
+
+{% block content %}
+  {% include "components/breadcrumbs.njk" %}
+
+  <article class="prose-wrap">
+    <header class="page-head">
+      <h1>{{ h1 or title }}</h1>
+      {% if lede %}
+      <p class="page-lede">{{ lede }}</p>
+      {% endif %}
+      <p class="article-meta">
+        Last updated: {{ (updated or site.lastUpdated) | displayDate }} · {{ site.taxDisclaimer }}
+      </p>
+    </header>
+
+    {% include "components/contents-list.njk" %}
+
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+
+    {% include "components/faq.njk" %}
+    {% include "components/related-tools.njk" %}
+  </article>
+{% endblock %}

@@ -1,0 +1,140 @@
+{%- set fullTitle = title -%}
+{%- set canonicalUrl = page.url | absoluteUrl(site.url) -%}
+{%- set ogImage = site.url + '/og-gstfox.png' -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ fullTitle }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="robots" content="{% if noindex %}noindex, follow{% else %}index, follow{% endif %}">
+<meta name="theme-color" content="{{ site.themeColor }}">
+{% if site.googleSiteVerification and page.url == '/' %}
+<meta name="google-site-verification" content="{{ site.googleSiteVerification }}">
+{% endif %}
+<link rel="canonical" href="{{ canonicalUrl }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/public-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+
+<meta property="og:type" content="{% if schemaType == 'Article' %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ fullTitle }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonicalUrl }}">
+<meta property="og:image" content="{{ ogImage }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GstFox — Free GST invoice generator">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ fullTitle }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="twitter:image" content="{{ ogImage }}">
+
+{% if page.url == '/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": {{ site.name | json | safe }},
+  "url": {{ site.url | json | safe }},
+  "logo": {{ (site.url + '/icon-512.png') | json | safe }}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ site.name | json | safe }},
+  "url": {{ site.url | json | safe }},
+  "description": {{ site.description | json | safe }}
+}
+</script>
+{% endif %}
+
+{% if schemaType == 'SoftwareApplication' or page.url == '/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": {{ (h1 or fullTitle) | json | safe }},
+  "url": {{ canonicalUrl | json | safe }},
+  "description": {{ description | json | safe }},
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  }
+}
+</script>
+{% endif %}
+
+{% if schemaType == 'Article' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ (h1 or fullTitle) | json | safe }},
+  "description": {{ description | json | safe }},
+  "mainEntityOfPage": {{ canonicalUrl | json | safe }},
+  "datePublished": {{ (date or site.lastUpdated) | isoDate | json | safe }},
+  "dateModified": {{ (updated or site.lastUpdated) | isoDate | json | safe }},
+  "author": {
+    "@type": "Organization",
+    "name": {{ site.name | json | safe }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site.name | json | safe }},
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ (site.url + '/icon-512.png') | json | safe }}
+    }
+  }
+}
+</script>
+{% endif %}
+
+{% if page.url != '/' and breadcrumbs and breadcrumbs.length > 0 %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {% for crumb in breadcrumbs %}
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index }},
+      "name": {{ crumb.label | json | safe }},
+      "item": {{ (crumb.url | absoluteUrl(site.url)) | json | safe }}
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}
+
+{% if faqs and faqs.length > 0 %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in faqs %}
+    {
+      "@type": "Question",
+      "name": {{ item.q | json | safe }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item.a | json | safe }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}

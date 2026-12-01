@@ -1,0 +1,85 @@
+---
+layout: layouts/base.njk
+title: "Free GST invoice generator | GstFox"
+description: "Create GST tax invoices online for free. Auto CGST, SGST or IGST, GSTIN checksum check, and PDF download in your browser. No sign-up."
+h1: "Free GST invoice generator"
+date: 2026-08-20
+updated: 2026-12-01
+toolConfig:
+  preset: "tax-invoice"
+  docTitle: "TAX INVOICE"
+  taxMode: "auto"
+  defaultGst: 18
+  defaultUnit: "Nos"
+  defaultNotes: "Payment due within 15 days of invoice date."
+  invPrefix: "INV"
+faqs:
+  - q: "Is this GST invoice generator free to use?"
+    a: "Yes. There is no paid tier, no account, and no invoice limit. The tool runs inside your web browser."
+  - q: "Is any invoice or business data sent to a server?"
+    a: "No. Every calculation, GSTIN checksum validation, UPI QR code, and PDF file is created locally in your browser. Nothing you type is uploaded."
+  - q: "How does GstFox choose between CGST+SGST and IGST?"
+    a: "It compares your seller state against the place of supply. When both are in the same state or union territory, tax splits equally into CGST and SGST. When they differ, IGST is applied."
+  - q: "Does GstFox generate an IRN or e-invoice QR code?"
+    a: "No. Standard GST invoices created here do not connect to the government Invoice Registration Portal (IRP). Businesses above the mandatory e-invoicing turnover threshold must generate an IRN on the official portal or via an authorised GSP."
+  - q: "Can I add my business logo, signature, and UPI QR code?"
+    a: "Yes. Upload a PNG or JPEG under 1.5 MB for your logo or authorised signature, and enter a UPI ID to include a payment QR code. Uploaded images stay in your browser only."
+  - q: "How do I remove my saved seller details?"
+    a: "Select the Clear saved data button below the form. This erases your saved profile, logo, signature, and current draft from browser local storage."
+---
+
+<div class="page-head">
+  <h1>{{ h1 }}</h1>
+  <p class="page-lede">Create a GST-compliant tax invoice in your browser and download a ready-to-print A4 PDF without signing up.</p>
+</div>
+
+{% include "components/invoice-tool.njk" %}
+
+<div class="prose-wrap">
+  <section aria-labelledby="how-to-use">
+    <h2 id="how-to-use">How to use this tool</h2>
+    <ol>
+      <li>Enter your business name, address, 15-character GSTIN, and state. Optionally upload your logo and signature image.</li>
+      <li>Add your buyer's name, billing address, GSTIN (for B2B invoices), and verify the place of supply.</li>
+      <li>Enter the invoice number, issue date, and line items with HSN or SAC codes, quantity, unit, rate, discount, and GST rate.</li>
+      <li>Check the live A4 preview beside the form. Review the CGST/SGST or IGST split, round-off, and amount in words.</li>
+      <li>Select <strong>Download PDF</strong> to save an A4 PDF, or <strong>Print invoice</strong> to print directly from your browser.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="what-must-include">
+    <h2 id="what-must-include">What a GST invoice must include</h2>
+    <p>Under Rule 46 of the CGST Rules, 2017, a regular GST tax invoice generally requires the following details:</p>
+    <ul>
+      <li>Supplier name, address, and 15-digit GSTIN.</li>
+      <li>A consecutive serial number not exceeding 16 characters, unique for the financial year, and the date of issue.</li>
+      <li>Recipient name and address, plus GSTIN if registered. For unregistered buyers, address and state code are required when the taxable value is ₹50,000 or more (or when requested below ₹50,000).</li>
+      <li>HSN code for goods or SAC code for services (up to 4 or 6 digits depending on aggregate turnover — check the latest CBIC notification).</li>
+      <li>Description, quantity, unit, rate, any trade discount, and the taxable value of supply.</li>
+      <li>Tax rate and separate tax amounts for CGST and SGST/UTGST, or IGST.</li>
+      <li>Place of supply and state name/code for inter-state supplies, reverse charge indicator where applicable, and signature or digital signature.</li>
+    </ul>
+    <p><a href="/guides/mandatory-fields-gst-invoice-rule-46/">Read the complete guide to mandatory GST invoice fields (Rule 46)</a>.</p>
+  </section>
+
+  <section aria-labelledby="other-tools">
+    <h2 id="other-tools">Other GST tools</h2>
+    <ul class="plain-link-list">
+      <li><a href="/gst-invoice-for-free-sample/">GST invoice for free sample</a> — format and rules for promotional goods and ITC reversal under Section 17(5).</li>
+      <li><a href="/export-invoice-under-gst/">Export invoice under GST</a> — zero-rated supply with LUT declaration or IGST payment.</li>
+      <li><a href="/bill-of-supply-format/">Bill of supply format</a> — for composition dealers and exempt goods or services.</li>
+      <li><a href="/proforma-invoice-generator/">Proforma invoice generator</a> — issue an advance quotation before final supply.</li>
+      <li><a href="/credit-note-under-gst/">Credit note under GST</a> — reduce taxable value or GST for sales returns and rate revisions.</li>
+      <li><a href="/debit-note-under-gst/">Debit note under GST</a> — record upward price or tax adjustments against an earlier invoice.</li>
+      <li><a href="/gst-invoice-format-for-freelancers/">GST invoice format for freelancers</a> — preset with SAC codes and service units.</li>
+      <li><a href="/gst-calculator/">GST calculator</a> — add or remove GST and split tax into CGST, SGST, or IGST.</li>
+      <li><a href="/hsn-sac-code-finder/">HSN and SAC code finder</a> — search 200+ common goods and services codes offline.</li>
+    </ul>
+  </section>
+
+  {% include "components/faq.njk" %}
+
+  <p class="page-disclaimer">Last updated: {{ (updated or site.lastUpdated) | displayDate }}. {{ site.taxDisclaimer }}</p>
+</div>
+
+<script type="module" src="/assets/js/invoice-tool.js"></script>

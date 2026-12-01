@@ -1,0 +1,94 @@
+<section id="gst-calculator-app" class="calc-app" aria-label="GST calculator">
+  <p class="tool-privacy-line"><strong>No sign-up. Free. Calculations run in your browser.</strong></p>
+
+  <noscript>
+    <div class="gov-warning-text">
+      <span class="gov-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="gov-warning-text__text">JavaScript is needed to use this tool.</strong>
+    </div>
+  </noscript>
+
+  <div class="calc-grid">
+    <form class="calc-form" novalidate onsubmit="return false;">
+      <div class="gov-form-group">
+        <label class="gov-label" for="calcAmount">Amount (₹)</label>
+        <div class="gov-hint" id="calcAmount-hint">Enter the net price (to add GST) or gross price (to remove GST).</div>
+        <input class="gov-input mono" id="calcAmount" type="number" min="0" step="0.01" value="10000" aria-describedby="calcAmount-hint" inputmode="decimal">
+      </div>
+
+      <div class="gov-form-group">
+        <label class="gov-label" for="calcRate">GST rate (%)</label>
+        <div class="gov-hint" id="calcRate-hint">Choose a common GST slab or type a custom percentage.</div>
+        <input class="gov-input mono" id="calcRate" type="number" min="0" max="100" step="0.1" value="18" aria-describedby="calcRate-hint" inputmode="decimal">
+        <div class="calc-presets" role="group" aria-label="Common GST rates">
+          <button type="button" class="gov-button gov-button--secondary" data-rate-preset="0">0%</button>
+          <button type="button" class="gov-button gov-button--secondary" data-rate-preset="3">3%</button>
+          <button type="button" class="gov-button gov-button--secondary" data-rate-preset="5">5%</button>
+          <button type="button" class="gov-button gov-button--secondary" data-rate-preset="12">12%</button>
+          <button type="button" class="gov-button gov-button--secondary" data-rate-preset="18">18%</button>
+          <button type="button" class="gov-button gov-button--secondary" data-rate-preset="28">28%</button>
+        </div>
+      </div>
+
+      <fieldset class="gov-fieldset">
+        <legend class="gov-fieldset__legend">Calculation type</legend>
+        <div class="gov-radios">
+          <div class="gov-radios__item">
+            <input class="gov-radios__input" id="modeExcl" name="calcMode" type="radio" value="exclusive" checked>
+            <label class="gov-radios__label" for="modeExcl">Add GST (GST exclusive amount)</label>
+          </div>
+          <div class="gov-radios__item">
+            <input class="gov-radios__input" id="modeIncl" name="calcMode" type="radio" value="inclusive">
+            <label class="gov-radios__label" for="modeIncl">Remove GST (GST inclusive amount)</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="gov-fieldset">
+        <legend class="gov-fieldset__legend">Supply type</legend>
+        <div class="gov-radios">
+          <div class="gov-radios__item">
+            <input class="gov-radios__input" id="supplyIntra" name="calcSupply" type="radio" value="intra" checked>
+            <label class="gov-radios__label" for="supplyIntra">Intra-state (CGST + SGST)</label>
+          </div>
+          <div class="gov-radios__item">
+            <input class="gov-radios__input" id="supplyInter" name="calcSupply" type="radio" value="inter">
+            <label class="gov-radios__label" for="supplyInter">Inter-state (IGST)</label>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="calc-results" aria-live="polite">
+      <h2>Calculation breakdown</h2>
+      <dl class="gov-summary-list">
+        <div class="gov-summary-list__row">
+          <dt class="gov-summary-list__key">Taxable value (base amount)</dt>
+          <dd class="gov-summary-list__value mono" id="calcOutBase">₹10,000.00</dd>
+        </div>
+        <div class="gov-summary-list__row" id="calcOutCgstRow">
+          <dt class="gov-summary-list__key" id="calcOutCgstLabel">CGST (9%)</dt>
+          <dd class="gov-summary-list__value mono" id="calcOutCgst">₹900.00</dd>
+        </div>
+        <div class="gov-summary-list__row" id="calcOutSgstRow">
+          <dt class="gov-summary-list__key" id="calcOutSgstLabel">SGST (9%)</dt>
+          <dd class="gov-summary-list__value mono" id="calcOutSgst">₹900.00</dd>
+        </div>
+        <div class="gov-summary-list__row" id="calcOutIgstRow" hidden>
+          <dt class="gov-summary-list__key" id="calcOutIgstLabel">IGST (18%)</dt>
+          <dd class="gov-summary-list__value mono" id="calcOutIgst">₹0.00</dd>
+        </div>
+        <div class="gov-summary-list__row">
+          <dt class="gov-summary-list__key">Total GST</dt>
+          <dd class="gov-summary-list__value mono" id="calcOutGstTotal">₹1,800.00</dd>
+        </div>
+        <div class="gov-summary-list__row gov-summary-list__row--total">
+          <dt class="gov-summary-list__key">Total invoice value</dt>
+          <dd class="gov-summary-list__value mono" id="calcOutGrand">₹11,800.00</dd>
+        </div>
+      </dl>
+      <p class="pv-words" id="calcOutWords">Rupees Eleven Thousand Eight Hundred Only</p>
+      <p><a href="/">Create a full GST invoice with this amount</a></p>
+    </div>
+  </div>
+</section>

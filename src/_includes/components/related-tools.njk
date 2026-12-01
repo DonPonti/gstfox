@@ -1,0 +1,12 @@
+{% if relatedLinks and relatedLinks.length > 0 %}
+<section class="related-section" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related tools and guides</h2>
+  <ul class="plain-link-list">
+    {% for link in relatedLinks %}
+    <li>
+      <a href="{{ link.url }}">{{ link.label }}</a>{% if link.desc %} — {{ link.desc }}{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

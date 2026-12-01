@@ -1,0 +1,15 @@
+{% if faqs and faqs.length > 0 %}
+<section class="faq-section" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Frequently asked questions</h2>
+  {% for item in faqs %}
+  <details class="gov-details">
+    <summary class="gov-details__summary">
+      <span class="gov-details__summary-text">{{ item.q }}</span>
+    </summary>
+    <div class="gov-details__text">
+      <p>{{ item.a }}</p>
+    </div>
+  </details>
+  {% endfor %}
+</section>
+{% endif %}

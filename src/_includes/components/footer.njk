@@ -1,0 +1,37 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <h2 class="site-footer__heading">Invoice tools</h2>
+        <ul class="site-footer__list">
+          {% for item in site.footerTools %}
+          <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__heading">Calculators and guides</h2>
+        <ul class="site-footer__list">
+          {% for item in site.footerGuides %}
+          <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__heading">About GstFox</h2>
+        <ul class="site-footer__list">
+          {% for item in site.footerAbout %}
+          <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <hr class="site-footer__rule">
+
+    <div class="site-footer__meta">
+      <p>{{ site.disclaimer }} {{ site.taxDisclaimer }}</p>
+      <p>No sign-up. Free. Your data stays in your browser. Last updated: {{ (updated or site.lastUpdated) | displayDate }}.</p>
+    </div>
+  </div>
+</footer>

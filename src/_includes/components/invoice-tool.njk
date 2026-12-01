@@ -1,0 +1,385 @@
+{% set cfg = toolConfig or {} %}
+<section
+  id="invoice-app"
+  class="invoice-app"
+  data-preset="{{ cfg.preset or 'tax-invoice' }}"
+  data-doc-title="{{ cfg.docTitle or 'TAX INVOICE' }}"
+  data-tax-mode="{{ cfg.taxMode or 'auto' }}"
+  data-default-gst="{{ cfg.defaultGst if cfg.defaultGst is defined else 18 }}"
+  data-default-unit="{{ cfg.defaultUnit or 'Nos' }}"
+  data-default-hsn="{{ cfg.defaultHsn or '' }}"
+  data-default-notes="{{ cfg.defaultNotes or 'Payment due within 15 days of invoice date.' }}"
+  data-inv-prefix="{{ cfg.invPrefix or 'INV' }}"
+  data-show-lut="{{ 'true' if cfg.showLut else 'false' }}"
+  data-show-orig-invoice="{{ 'true' if cfg.showOrigInvoice else 'false' }}"
+  data-allow-zero-rate="{{ 'true' if cfg.allowZeroRate else 'false' }}"
+  aria-label="{{ cfg.docTitle or 'GST invoice' }} generator"
+>
+  <p class="tool-privacy-line"><strong>No sign-up. Free. Your data stays in your browser.</strong></p>
+
+  {% if cfg.helperNote %}
+  <div class="gov-inset-text">
+    <p>{{ cfg.helperNote }}</p>
+  </div>
+  {% endif %}
+
+  <noscript>
+    <div class="gov-warning-text">
+      <span class="gov-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="gov-warning-text__text">JavaScript is needed to use this tool.</strong>
+    </div>
+  </noscript>
+
+  <div id="toolStatus" class="gov-inset-text tool-status" role="status" aria-live="polite" hidden></div>
+
+  {% include "components/error-summary.njk" %}
+
+  <div class="tool-grid">
+    <form class="tool-form" novalidate onsubmit="return false;">
+      <fieldset class="gov-fieldset">
+        <legend class="gov-fieldset__legend">Seller details</legend>
+
+        <div class="gov-form-group">
+          <label class="gov-label" for="bizName">Business or legal name</label>
+          <span class="gov-error-message" hidden></span>
+          <input class="gov-input" id="bizName" name="bizName" type="text" autocomplete="organization" placeholder="Warangal Textiles Pvt Ltd" required>
+        </div>
+
+        <div class="gov-form-group">
+          <label class="gov-label" for="bizAddr">Business address</label>
+          <textarea class="gov-textarea" id="bizAddr" name="bizAddr" rows="3" placeholder="Shop 12, Main Bazaar, Warangal, Telangana 506002"></textarea>
+        </div>
+
+        <div class="field-pair">
+          <div class="gov-form-group">
+            <label class="gov-label" for="bizGstin">Seller GSTIN (optional)</label>
+            <div class="gov-hint" id="bizGstin-hint">15 characters, verified by checksum.</div>
+            <span class="gov-error-message" hidden></span>
+            <input class="gov-input mono" id="bizGstin" name="bizGstin" type="text" maxlength="15" aria-describedby="bizGstin-hint" placeholder="36ABCDE1234F1Z5">
+          </div>
+
+          <div class="gov-form-group">
+            <label class="gov-label" for="bizState">Seller state</label>
+            <div class="gov-hint" id="bizState-hint">Used to decide CGST+SGST vs IGST.</div>
+            <select class="gov-select" id="bizState" name="bizState" aria-describedby="bizState-hint"></select>
+          </div>
+        </div>
+
+        <div class="field-pair">
+          <div class="gov-form-group">
+            <label class="gov-label" for="bizLogo">Business logo (optional)</label>
+            <div class="gov-hint">PNG or JPEG under 1.5 MB. Kept in browser.</div>
+            <input class="gov-file-upload" id="bizLogo" type="file" accept="image/png,image/jpeg">
+            <div id="logoThumbWrap" class="thumb-wrap" hidden>
+              <img id="logoThumb" alt="Uploaded business logo preview">
+              <button type="button" id="removeLogo" class="gov-button gov-button--secondary">Remove logo</button>
+            </div>
+          </div>
+
+          <div class="gov-form-group">
+            <label class="gov-label" for="bizSignature">Signature image (optional)</label>
+            <div class="gov-hint">PNG or JPEG under 1.5 MB. Kept in browser.</div>
+            <input class="gov-file-upload" id="bizSignature" type="file" accept="image/png,image/jpeg">
+            <div id="sigThumbWrap" class="thumb-wrap" hidden>
+              <img id="sigThumb" alt="Uploaded authorised signature preview">
+              <button type="button" id="removeSignature" class="gov-button gov-button--secondary">Remove signature</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gov-checkboxes__item">
+          <input class="gov-checkboxes__input" id="remember" type="checkbox" checked>
+          <label class="gov-checkboxes__label" for="remember">Save seller details and bank info in this browser</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="gov-fieldset">
+        <legend class="gov-fieldset__legend">Buyer details and place of supply</legend>
+
+        <div class="gov-form-group">
+          <label class="gov-label" for="custName">Customer or buyer name</label>
+          <span class="gov-error-message" hidden></span>
+          <input class="gov-input" id="custName" name="custName" type="text" placeholder="Ravi Kumar" required>
+        </div>
+
+        <div class="gov-form-group">
+          <label class="gov-label" for="custAddr">Billing address</label>
+          <textarea class="gov-textarea" id="custAddr" name="custAddr" rows="3" placeholder="12-3-45, Hanamkonda, Telangana 506001"></textarea>
+        </div>
+
+        <div class="field-pair">
+          <div class="gov-form-group">
+            <label class="gov-label" for="custGstin">Buyer GSTIN (optional)</label>
+            <div class="gov-hint" id="custGstin-hint">Leave blank for B2C / unregistered buyers.</div>
+            <span class="gov-error-message" hidden></span>
+            <input class="gov-input mono" id="custGstin" name="custGstin" type="text" maxlength="15" aria-describedby="custGstin-hint">
+          </div>
+
+          <div class="gov-form-group">
+            <label class="gov-label" for="custState">Buyer state</label>
+            <select class="gov-select" id="custState" name="custState"></select>
+          </div>
+        </div>
+
+        <div class="gov-form-group">
+          <label class="gov-label" for="placeOfSupply">Place of supply</label>
+          <div class="gov-hint" id="pos-hint">Defaults to buyer state. Change if goods are delivered to another state.</div>
+          <select class="gov-select" id="placeOfSupply" name="placeOfSupply" aria-describedby="pos-hint"></select>
+        </div>
+      </fieldset>
+
+      <fieldset class="gov-fieldset">
+        <legend class="gov-fieldset__legend">Document details</legend>
+
+        <div class="field-pair">
+          <div class="gov-form-group">
+            <label class="gov-label" for="invNo">Document number</label>
+            <div class="gov-hint">Maximum 16 characters recommended under GST rules.</div>
+            <span class="gov-error-message" hidden></span>
+            <input class="gov-input mono" id="invNo" name="invNo" type="text" maxlength="20" required>
+          </div>
+
+          <div class="gov-form-group">
+            <label class="gov-label" for="invDate">Issue date</label>
+            <input class="gov-input" id="invDate" name="invDate" type="date">
+          </div>
+        </div>
+
+        <div class="field-pair">
+          <div class="gov-form-group">
+            <label class="gov-label" for="dueDate">Due date (optional)</label>
+            <input class="gov-input" id="dueDate" name="dueDate" type="date">
+          </div>
+
+          <div class="gov-form-group">
+            <label class="gov-label" for="poNumber">PO or reference (optional)</label>
+            <input class="gov-input" id="poNumber" name="poNumber" type="text" placeholder="PO-1029">
+          </div>
+        </div>
+
+        {% if cfg.showLut %}
+        <div class="field-pair">
+          <div class="gov-form-group">
+            <label class="gov-label" for="lutNumber">LUT / Bond reference (optional)</label>
+            <div class="gov-hint">Letter of Undertaking ARN for zero-rated export.</div>
+            <input class="gov-input mono" id="lutNumber" name="lutNumber" type="text" placeholder="AD360426000123A">
+          </div>
+          <div class="gov-form-group">
+            <label class="gov-label" for="exportCurrency">Billing currency note</label>
+            <select class="gov-select" id="exportCurrency" name="exportCurrency">
+              <option value="INR">INR (Indian Rupee)</option>
+              <option value="USD">USD (note on invoice)</option>
+              <option value="EUR">EUR (note on invoice)</option>
+              <option value="GBP">GBP (note on invoice)</option>
+            </select>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if cfg.showOrigInvoice %}
+        <div class="field-pair">
+          <div class="gov-form-group">
+            <label class="gov-label" for="origInvNo">Original invoice number</label>
+            <input class="gov-input mono" id="origInvNo" name="origInvNo" type="text" placeholder="INV-2026-0042">
+          </div>
+          <div class="gov-form-group">
+            <label class="gov-label" for="origInvDate">Original invoice date</label>
+            <input class="gov-input" id="origInvDate" name="origInvDate" type="date">
+          </div>
+        </div>
+        <div class="gov-form-group">
+          <label class="gov-label" for="noteReason">Reason for note (optional)</label>
+          <input class="gov-input" id="noteReason" name="noteReason" type="text" placeholder="Goods returned / Rate difference / Post-supply discount">
+        </div>
+        {% endif %}
+      </fieldset>
+
+      <fieldset class="gov-fieldset" id="itemsGroup">
+        <legend class="gov-fieldset__legend">Line items</legend>
+        <div class="gov-form-group">
+          <span id="itemsError" class="gov-error-message" hidden></span>
+          <div class="items-desktop-head" aria-hidden="true">
+            <span>Description</span>
+            <span>HSN/SAC</span>
+            <span>Qty</span>
+            <span>Unit</span>
+            <span>Rate</span>
+            <span>Disc %</span>
+            <span>GST %</span>
+            <span>Taxable</span>
+            <span></span>
+          </div>
+          <div id="itemsList"></div>
+          <button type="button" id="addRow" class="gov-button gov-button--secondary add-row-btn">Add line item</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="gov-fieldset">
+        <legend class="gov-fieldset__legend">Discounts and rounding</legend>
+        <div class="field-pair">
+          <div class="gov-form-group">
+            <label class="gov-label" for="discountValue">Additional invoice discount</label>
+            <input class="gov-input mono" id="discountValue" type="number" min="0" step="0.01" value="0">
+          </div>
+          <div class="gov-form-group">
+            <label class="gov-label" for="discountType">Discount type</label>
+            <select class="gov-select" id="discountType">
+              <option value="flat">Flat (₹)</option>
+              <option value="percent">Percent (%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="gov-checkboxes__item">
+          <input class="gov-checkboxes__input" id="roundOffToggle" type="checkbox" checked>
+          <label class="gov-checkboxes__label" for="roundOffToggle">Round off total to nearest rupee</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="gov-fieldset">
+        <legend class="gov-fieldset__legend">Payment details and notes (optional)</legend>
+
+        <div class="field-pair">
+          <div class="gov-form-group">
+            <label class="gov-label" for="bankAccName">Account holder name</label>
+            <input class="gov-input" id="bankAccName" type="text">
+          </div>
+          <div class="gov-form-group">
+            <label class="gov-label" for="bankName">Bank name</label>
+            <input class="gov-input" id="bankName" type="text">
+          </div>
+        </div>
+
+        <div class="field-pair">
+          <div class="gov-form-group">
+            <label class="gov-label" for="bankAccNo">Account number</label>
+            <input class="gov-input mono" id="bankAccNo" type="text">
+          </div>
+          <div class="gov-form-group">
+            <label class="gov-label" for="bankIfsc">IFSC code</label>
+            <input class="gov-input mono" id="bankIfsc" type="text" style="text-transform:uppercase">
+          </div>
+        </div>
+
+        <div class="gov-form-group">
+          <label class="gov-label" for="bankUpi">UPI ID</label>
+          <div class="gov-hint">Generates a scannable payment QR code on the invoice.</div>
+          <input class="gov-input" id="bankUpi" type="text" placeholder="business@upi">
+        </div>
+
+        <div class="gov-checkboxes__item">
+          <input class="gov-checkboxes__input" id="showUpiQr" type="checkbox" checked>
+          <label class="gov-checkboxes__label" for="showUpiQr">Include UPI QR code when UPI ID is entered</label>
+        </div>
+
+        <div class="gov-form-group">
+          <label class="gov-label" for="notes">Notes and terms</label>
+          <textarea class="gov-textarea" id="notes" rows="3"></textarea>
+        </div>
+      </fieldset>
+
+      <div class="tool-actions">
+        <button type="button" id="downloadPdf" class="gov-button">Download PDF</button>
+        <button type="button" id="printInvoice" class="gov-button gov-button--secondary">Print invoice</button>
+        <button type="button" id="clearSavedData" class="gov-button gov-button--warning">Clear saved data</button>
+      </div>
+      <div class="tool-actions tool-actions--share">
+        <button type="button" id="shareWhatsapp" class="gov-button gov-button--secondary">Share summary on WhatsApp</button>
+        <button type="button" id="shareEmail" class="gov-button gov-button--secondary">Draft email</button>
+      </div>
+    </form>
+
+    <div class="tool-preview-col">
+      <p class="preview-caption">Live invoice preview (A4 layout)</p>
+      <div class="invoice-sheet" id="invoiceSheet">
+        <div class="inv-header">
+          <div class="inv-seller">
+            <img id="pvLogo" class="pv-logo" alt="Business logo" hidden>
+            <h2 id="pvBizName" class="pv-biz-name">Your Business Name</h2>
+            <div id="pvBizAddr" class="pv-addr">Business address</div>
+            <div id="pvBizGstin" class="pv-mono"></div>
+            <div id="pvBizState" class="pv-sub"></div>
+          </div>
+          <div class="inv-meta">
+            <div id="pvDocTitle" class="pv-doc-title">{{ cfg.docTitle or 'TAX INVOICE' }}</div>
+            <div class="inv-stamp" id="taxStamp">CGST + SGST</div>
+            <div class="pv-meta-row">No: <strong id="pvInvNo">—</strong></div>
+            <div class="pv-meta-row">Date: <span id="pvInvDate">—</span></div>
+            <div class="pv-meta-row" id="pvDueRow" hidden>Due: <span id="pvDueDate">—</span></div>
+            <div class="pv-meta-row" id="pvPoRow" hidden>Ref: <span id="pvPoNumber">—</span></div>
+            <div class="pv-meta-row" id="pvLutRow" hidden>LUT: <span id="pvLutNumber">—</span></div>
+            <div class="pv-meta-row" id="pvOrigRow" hidden>Orig. Inv: <span id="pvOrigInv">—</span></div>
+          </div>
+        </div>
+
+        <hr class="inv-rule">
+
+        <div class="inv-buyer">
+          <div class="pv-eyebrow">Bill to / Recipient</div>
+          <div id="pvCustName" class="pv-buyer-name">Customer name</div>
+          <div id="pvCustAddr" class="pv-addr">Customer address</div>
+          <div id="pvCustGstin" class="pv-mono"></div>
+          <div id="pvPos" class="pv-sub"></div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>HSN/SAC</th>
+                <th class="num">Qty</th>
+                <th class="num">Rate</th>
+                <th class="num">GST</th>
+                <th class="num">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="pvItemsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="inv-totals">
+          <div class="inv-totals__row"><span>Taxable subtotal</span><span class="mono" id="pvSubtotal">₹0.00</span></div>
+          <div class="inv-totals__row" id="pvDiscountLine" hidden><span>Additional discount</span><span class="mono" id="pvDiscount">−₹0.00</span></div>
+          <div class="inv-totals__row" id="pvCgstLine"><span>CGST</span><span class="mono" id="pvCgst">₹0.00</span></div>
+          <div class="inv-totals__row" id="pvSgstLine"><span>SGST</span><span class="mono" id="pvSgst">₹0.00</span></div>
+          <div class="inv-totals__row" id="pvIgstLine" hidden><span>IGST</span><span class="mono" id="pvIgst">₹0.00</span></div>
+          <div class="inv-totals__row" id="pvRoundOffLine" hidden><span>Round off</span><span class="mono" id="pvRoundOff">₹0.00</span></div>
+          <div class="inv-totals__row inv-totals__grand"><span>Total</span><span class="mono" id="pvTotal">₹0.00</span></div>
+        </div>
+
+        <p id="pvWords" class="pv-words"></p>
+        <p id="taxNote" class="pv-tax-note"></p>
+
+        <div id="notesBlock" class="pv-notes-block" hidden>
+          <div class="pv-eyebrow">Notes</div>
+          <div id="pvNotes" class="pv-notes-text"></div>
+        </div>
+
+        <div class="inv-footer-row">
+          <div id="bankBlock" class="pv-bank" hidden>
+            <div class="pv-eyebrow">Payment details</div>
+            <div id="pvBankLines" class="pv-bank-lines"></div>
+          </div>
+
+          <div id="pvQrWrap" class="pv-qr-wrap" hidden>
+            <img id="pvQrImg" alt="UPI payment QR code" width="84" height="84">
+            <div class="pv-qr-caption">Scan to pay (UPI)</div>
+          </div>
+        </div>
+
+        <div class="inv-signature">
+          <div class="inv-signature__box">
+            <div id="pvSigFor" class="inv-signature__for">For Your Business Name</div>
+            <img id="pvSigImg" class="pv-sig-img" alt="Authorised signature" hidden>
+            <div class="inv-signature__line">Authorised Signatory</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-sticky-bar">
+    <button type="button" id="downloadPdfMobile" class="gov-button">Download PDF</button>
+  </div>
+</section>
